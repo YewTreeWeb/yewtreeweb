@@ -1,6 +1,6 @@
 services:
-  astrowind:
+  YewTreeWeb:
     build: .
-    container_name: astrowind
+    container_name: YewTreeWeb
     ports:
       - 8080:8080

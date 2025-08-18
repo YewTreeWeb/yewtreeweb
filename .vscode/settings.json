@@ -9,7 +9,7 @@
     "editor.defaultFormatter": "astro-build.astro-vscode"
   },
   "yaml.schemas": {
-    "./.vscode/astrowind/config-schema.json": "/src/config.yaml"
+    "./.vscode/YewTreeWeb/config-schema.json": "/src/config.yaml"
   },
   "eslint.useFlatConfig": true,
   "kiroAgent.configureMCP": "Disabled"
