@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import { SITE } from 'yewtreeweb:config'
+import { SITE } from 'yewtreeweb:config';
+import { siteMode } from '~/stores';
 
 import Hero from '~/components/widgets/Hero.astro';
 import Note from '~/components/widgets/Note.astro';
@@ -18,17 +19,19 @@ const metadata = {
   ignoreTitleTemplate: true,
 };
 
-const { name, subtitle} = SITE
+const { name, subtitle } = SITE;
 ---
 
 <Layout metadata={metadata}>
   <Hero
+    id="site-hero"
     actions={[
       {
         variant: 'primary',
         text: 'About Me',
+        id: 'btn-me',
       },
-      { text: 'Hire Me', onClick: '#features' },
+      { text: 'Hire Me', id: 'btn-hire' },
     ]}
     image={{ src: '~/assets/images/hero-image.png', alt: 'YewTreeWeb Hero Image' }}
     tagline={subtitle}
@@ -300,8 +303,6 @@ const { name, subtitle} = SITE
     </Fragment>
   </Features2>
 
-
-
   <!-- FAQs Widget ******************* -->
 
   <FAQs
@@ -377,3 +378,14 @@ const { name, subtitle} = SITE
     </Fragment>
   </CallToAction>
 </Layout>
+
+<script>
+  import { siteMode } from '../stores/index.js';
+
+  // Toggle site mode
+  const btnMe = document.getElementById('btn-me');
+  const btnHire = document.getElementById('btn-hire');
+
+  btnMe?.addEventListener('click', () => {siteMode.set('me') });
+  btnHire?.addEventListener('click', () => siteMode.set('hire'));
+</script>

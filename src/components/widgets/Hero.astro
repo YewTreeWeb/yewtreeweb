@@ -16,6 +16,7 @@ const {
   id,
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
+
 ---
 
 <section class="relative md:-mt-[76px] not-prose" {...id ? { id } : {}}>

@@ -187,7 +187,10 @@ export interface CallToAction extends Omit<HTMLAttributes<'a'> & HTMLAttributes<
   icon?: string;
   classes?: Record<string, string>;
   type?: 'button' | 'submit' | 'reset';
-  // onClick?: () => void
+  action?: {
+    state?: boolean,
+    value: string
+  },
 }
 
 export interface ItemGrid {
