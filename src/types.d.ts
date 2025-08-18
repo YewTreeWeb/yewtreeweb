@@ -181,12 +181,13 @@ export interface Disclaimer {
 }
 
 // COMPONENTS
-export interface CallToAction extends Omit<HTMLAttributes<'a'>, 'slot'> {
+export interface CallToAction extends Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'slot'> {
   variant?: 'primary' | 'secondary' | 'tertiary' | 'link';
   text?: string;
   icon?: string;
   classes?: Record<string, string>;
   type?: 'button' | 'submit' | 'reset';
+  // onClick?: () => void
 }
 
 export interface ItemGrid {

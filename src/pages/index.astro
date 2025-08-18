@@ -8,7 +8,7 @@ import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import Content from '~/components/widgets/Content.astro';
-import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
+
 import FAQs from '~/components/widgets/FAQs.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
@@ -17,37 +17,24 @@ const metadata = {
   title: `${SITE.name}`,
   ignoreTitleTemplate: true,
 };
+
+const { name, subtitle} = SITE
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
-
   <Hero
     actions={[
       {
         variant: 'primary',
-        text: 'Get template',
-        href: 'https://github.com/onwidget/YewTreeWeb',
-        target: '_blank',
-        icon: 'tabler:download',
+        text: 'About Me',
       },
-      { text: 'Learn more', href: '#features' },
+      { text: 'Hire Me', onClick: '#features' },
     ]}
     image={{ src: '~/assets/images/hero-image.png', alt: 'YewTreeWeb Hero Image' }}
+    tagline={subtitle}
   >
     <Fragment slot="title">
-      Free template for <span class="hidden xl:inline">creating websites with</span>
-      <span class="text-accent dark:text-white"> Astro 5.0</span> + Tailwind CSS!
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      <span class="hidden sm:inline">
-        <span class="font-semibold">YewTreeWeb</span> is a free, customizable and production-ready template for Astro 5.0
-        + Tailwind CSS.</span
-      >
-      <span class="block mb-1 sm:hidden font-bold text-blue-600">YewTreeWeb: Production-ready.</span>
-      Suitable for Startups, Small Business, SaaS websites, Professional Portfolios, Marketing websites, Landing Pages &
-      Blogs.
+      {name}
     </Fragment>
   </Hero>
 
@@ -72,7 +59,7 @@ const metadata = {
       {
         title: 'Ready-to-use Components',
         description:
-          'Widgets made with Tailwind CSS ready to be used in Marketing Websites, SaaS, Blogs, Personal Profiles, Small Business...',
+          'Widgets made with Tailwind CSS ready to be used in Marketing Websites, SaaS, Personal Profiles, Small Business...',
         icon: 'tabler:components',
       },
       {
@@ -313,15 +300,7 @@ const metadata = {
     </Fragment>
   </Features2>
 
-  <!-- HighlightedPosts Widget ******* -->
 
-  <BlogLatestPosts
-    title="Find out more content in our Blog"
-    information={`The blog is used to display YewTreeWeb documentation.
-                        Each new article will be an important step that you will need to know to be an expert in creating a website using Astro + Tailwind CSS.
-                        Astro is a very interesting technology. Thanks.
-                `}
-  />
 
   <!-- FAQs Widget ******************* -->
 
