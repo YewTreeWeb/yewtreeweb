@@ -2,4 +2,4 @@
 // Example:
 // export { cartStore } from './cart';
 // export { userStore } from './user';
-export { siteMode } from './global'
+export { siteMode, siteTheme } from './global'

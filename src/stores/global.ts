@@ -1,13 +1,28 @@
 import { atom } from 'nanostores';
 
-export const siteMode = atom('hire');
+export const siteMode = atom('default');
+
+export const siteTheme = atom('');
 
 if (typeof window !== 'undefined') {
-  const savedMode = sessionStorage.getItem('siteMode')
-  if (savedMode) siteMode.set(savedMode)
+  // Update site theme and mode
+  const savedTheme = localStorage.getItem('theme');
+  const siteBody = document.getElementById('site-body');
 
-    siteMode.listen(value => {
-      sessionStorage.setItem('siteMode', value)
-      document.documentElement.setAttribute('data-mode', value)
-    })
+  if (savedTheme) siteTheme.set(savedTheme);
+  
+  if (siteBody) {
+    if (savedTheme) {
+      siteBody.dataset.theme = savedTheme;
+    }
+
+    siteBody.dataset.mode = siteMode.value;
+    siteMode.listen((value) => {
+      siteBody.dataset.mode = value;
+    });
+
+    siteTheme.listen((value) => {
+      siteBody.dataset.theme = value;
+    });
+  }
 }

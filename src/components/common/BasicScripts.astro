@@ -1,9 +1,13 @@
 ---
 import { UI } from 'yewtreeweb:config';
-import { siteMode } from '~/stores';
----
+import { siteTheme } from '../../stores/index.js'
 
+let localTheme = ''
+
+siteTheme.listen(() => siteTheme.set(localTheme))
+---
 <script is:inline define:vars={{ defaultTheme: UI.theme }}>
+
   if (window.basic_script) {
     return;
   }
@@ -13,8 +17,10 @@ import { siteMode } from '~/stores';
   function applyTheme(theme) {
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
+      localTheme = 'dark'
     } else {
       document.documentElement.classList.remove('dark');
+      localTheme = ''
     }
   }
 
