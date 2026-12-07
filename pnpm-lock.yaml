@@ -184,6 +184,9 @@ importers:
       astro:
         specifier: ^7.4.14
         version: 7.4.14(jiti@2.7.0)(sass@1.108.2)(yaml@2.9.1)
+      bulma:
+        specifier: ^1.0.4
+        version: 1.0.4
       motion:
         specifier: ^14.14.0
         version: 14.14.0
@@ -1524,6 +1527,9 @@ packages:
 
   buffer@5.7.1:
     resolution: {integrity: sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==}
+
+  bulma@1.0.4:
+    resolution: {integrity: sha512-Ffb6YGXDiZYX3cqvSbHWqQ8+LkX6tVoTcZuVB3lm93sbAVXlO0D6QlOTMnV6g18gILpAXqkG2z9hf9z4hCjz2g==}
 
   cachedir@2.4.0:
     resolution: {integrity: sha512-9EtFOZR8g22CL7BWjJ9BUx1+A/djkofnyW3aOXZORNW2kxoUpx2h+uN2cOqwPmFhnpVmxg+KW2OjOSgChTEvsQ==}
@@ -4198,6 +4204,8 @@ snapshots:
     dependencies:
       base64-js: 1.5.1
       ieee754: 1.2.1
+
+  bulma@1.0.4: {}
 
   cachedir@2.4.0: {}
 

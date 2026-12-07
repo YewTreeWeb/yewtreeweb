@@ -6,6 +6,7 @@ $greens: (
   80: #0d330e,
   90: #071e07,
 );
+$coral: #e8735a;
 
 @mixin tokens {
   color-scheme: light dark;
@@ -24,7 +25,7 @@ $greens: (
   }
 
   // Coral needs dark text: white on #e8735a is 2.99:1, #1a0f0c on it is 6.29:1.
-  --coral: #e8735a;
+  --coral: #{$coral};
   --coral-ink: #1a0f0c;
 
   &[data-theme="light"] {

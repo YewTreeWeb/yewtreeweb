@@ -1,0 +1,51 @@
+@use "sass:map";
+@use "tokens";
+
+$primary: map.get(tokens.$greens, 80);
+
+@forward "bulma/sass/utilities/initial-variables" with (
+  $class-prefix: "bulma-"
+);
+@forward "bulma/sass/utilities/functions";
+@forward "bulma/sass/utilities/derived-variables" with (
+  $primary: $primary,
+  $link: tokens.$coral,
+  $family-primary: "system-ui, sans-serif",
+  $colors: (
+    "primary": $primary,
+    "link": tokens.$coral,
+  )
+);
+@forward "bulma/sass/utilities/css-variables";
+@forward "bulma/sass/utilities/mixins";
+@use "sass:meta";
+@use "bulma/sass/themes/light";
+@use "bulma/sass/themes/dark";
+@use "bulma/sass/themes/setup";
+
+/// Loads Bulma modules into the bulma cascade layer.
+/// @param {String} $modules... - Paths under bulma/sass, such as "grid/grid" or "elements/button".
+@mixin load($modules...) {
+  @layer bulma {
+    @each $module in $modules {
+      @include meta.load-css("bulma/sass/#{$module}");
+    }
+  }
+}
+
+/// Loads Bulma's colour themes into the bulma layer and ties them to our data-theme toggle.
+@mixin themes {
+  @layer bulma {
+    @include meta.load-css("bulma/sass/themes");
+
+    [data-theme="light"] {
+      @include light.light-theme;
+      @include setup.setup-theme;
+    }
+
+    [data-theme="dark"] {
+      @include dark.dark-theme;
+      @include setup.setup-theme;
+    }
+  }
+}

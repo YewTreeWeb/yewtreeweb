@@ -30,37 +30,43 @@ const nodes = [
 ---
 
 <Base title="Mathew Teague · YewTreeWeb">
-  <main class="gateway">
+  <main
+    class="gateway bulma-fixed-grid bulma-has-2-cols bulma-has-1-cols-mobile"
+  >
     <h1 class="sr-only">Mathew Teague and YewTreeWeb: choose where to go</h1>
 
-    <a class="side side--ytw" href="/yewtreeweb/">
-      <svg
-        class="tree"
-        viewBox="0 0 400 600"
-        aria-hidden="true"
-        preserveAspectRatio="xMidYMax meet"
-      >
-        {branches.map((d) => <path d={d} pathLength="1" />)}
-        {nodes.map(([cx, cy]) => <circle cx={cx} cy={cy} r="6" />)}
-      </svg>
-      <span class="label">
-        <span class="name">YewTreeWeb</span>
-        <span class="reveal">
-          <span class="tag">Websites for small businesses, built to grow.</span>
-          <span class="cue">See the studio</span>
+    <div class="gateway__grid bulma-grid">
+      <a class="side side--ytw bulma-cell" href="/yewtreeweb/">
+        <svg
+          class="tree"
+          viewBox="0 0 400 600"
+          aria-hidden="true"
+          preserveAspectRatio="xMidYMax meet"
+        >
+          {branches.map((d) => <path d={d} pathLength="1" />)}
+          {nodes.map(([cx, cy]) => <circle cx={cx} cy={cy} r="6" />)}
+        </svg>
+        <span class="label">
+          <span class="name">YewTreeWeb</span>
+          <span class="reveal">
+            <span class="tag"
+              >Websites for small businesses, built to grow.</span
+            >
+            <span class="cue">See the studio</span>
+          </span>
         </span>
-      </span>
-    </a>
+      </a>
 
-    <a class="side side--mat" href="/mathew/">
-      <span class="label">
-        <span class="name">Mathew Teague</span>
-        <span class="reveal">
-          <span class="tag">Developer. Writing, side projects and CV.</span>
-          <span class="cue">Meet Mathew</span>
+      <a class="side side--mat bulma-cell" href="/mathew/">
+        <span class="label">
+          <span class="name">Mathew Teague</span>
+          <span class="reveal">
+            <span class="tag">Developer. Writing, side projects and CV.</span>
+            <span class="cue">Meet Mathew</span>
+          </span>
         </span>
-      </span>
-    </a>
+      </a>
+    </div>
 
     <MotionToggle class="gateway__motion" />
   </main>
@@ -73,7 +79,16 @@ import { motionAllowed } from '../scripts/motion';
 
 const gateway = document.querySelector<HTMLElement>('.gateway');
 const sides = [...document.querySelectorAll<HTMLElement>('.side')];
-const portrait = matchMedia('(orientation: portrait)');
+
+function stacked() {
+  const [first, second] = sides;
+
+  return (
+    first !== undefined &&
+    second !== undefined &&
+    second.getBoundingClientRect().top > first.getBoundingClientRect().top
+  );
+}
 
 function activate(active?: HTMLElement) {
   for (const side of sides) {
@@ -85,7 +100,7 @@ function activate(active?: HTMLElement) {
 gateway?.addEventListener('pointermove', (event) => {
   if (event.pointerType !== 'mouse') return;
 
-  const past = portrait.matches
+  const past = stacked()
     ? event.clientY > innerHeight / 2
     : event.clientX > innerWidth / 2;
 

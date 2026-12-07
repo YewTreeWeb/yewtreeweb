@@ -24,6 +24,7 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource/instrument-serif": "^5.3.0",
     "astro": "^7.4.14",
+    "bulma": "^1.0.4",
     "motion": "^14.14.0",
     "motion-plus": "npm:@motionplus/core@^5.1.1"
   },

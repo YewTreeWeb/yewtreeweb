@@ -155,6 +155,17 @@ Use the Sass module system. `@import` and the global built-in functions are depr
 - Call built-in functions through their modules (`math.div`, `color.adjust`, `map.get`), never the globals. Enforced by: Stylelint `scss/no-global-function-names`.
 - Commit a new partial together with its first user, so Fallow never sees it as an unused file.
 
+### Bulma
+
+- Reach for a Bulma component or helper before writing the same thing by hand, and write Bulma classes with their `bulma-` prefix.
+- Load Bulma per page, never globally: the page stylesheet calls `bulma.load(...)` with only the modules that page uses, plus `bulma.themes` when its Bulma components use colour. A page that uses no Bulma loads none.
+- Use Bulma's Sass members through the toolkit: `@use '../bulma';`, then `bulma.tablet`, `bulma.until(bulma.$desktop)`, `bulma.getVar('primary')`. Never `@use` a path inside `bulma/sass` directly, because it would load Bulma without our settings.
+- Bulma's breakpoint mixins (`mobile`, `tablet`, `desktop`) are viewport media queries, for overall page layout only. Components and elements use `bulma.container-from` / `bulma.container-until` or native `@container`.
+- Bulma's `bulma-is-*` helper classes use `!important`, and an important declaration in a lower layer beats every higher layer. Use them only on elements our own styles do not also set.
+- Change Bulma's look through the `with` settings in `_bulma.scss`, fed from `_tokens.scss`, or through its `--bulma-*` custom properties. Never edit files in `node_modules/bulma` or copy them into the project.
+- Add a colour to Bulma's `$colors` list only when a component uses it, because each colour adds variants for every component.
+- Our own components keep BEM names, so Bulma classes and ours never collide.
+
 ### Values
 
 - Read every colour, font, easing and motion value from a custom property defined by `_tokens.scss`. Fallow's `css-token-drift` rule fails on a hardcoded value a token covers.
@@ -176,7 +187,8 @@ Use the Sass module system. `@import` and the global built-in functions are depr
 ### Layout and modern CSS
 
 - Grid for two-dimensional layout, flexbox for one-dimensional alignment, `gap` for spacing between children. Never floats or absolute positioning for layout.
-- Components that sit in spaces of different widths use container queries. Keep `@media` for page layout and user preferences.
+- Components and elements respond to their container with container queries, never to the viewport. `@media` is only for the overall page layout and for user and device preferences (`prefers-reduced-motion`, `hover`, `update`, `monochrome`).
+- Wrap every component's `<style>` in `@layer components`, so page stylesheets can restyle the component they place.
 - Build mobile-first and nest `@container` and `@media` inside the rule they change.
 - Prefer `clamp()`, `min()` and `max()` over stacks of breakpoints.
 - Wrap features without universal support in `@supports`, with the fallback outside it.
@@ -187,6 +199,7 @@ Use the Sass module system. `@import` and the global built-in functions are depr
 
 - Conventional Commits: `type(scope): summary`, in the imperative, lower case, no full stop. Enforced by: commitlint in the `commit-msg` hook and CI.
 - Types: `feat`, `fix`, `refactor`, `perf`, `style`, `docs`, `test`, `build`, `ci`, `chore`, `revert`. Scopes are a Side or area: `gateway`, `ytw`, `mat`, `styles`, `tooling`.
+- Branch names use the same types: `type/short-kebab-description`, for example `feat/add-bulma-sass`, `fix/pre-push-hook`, `test/vitest-cypress`. Branch from the branch the work builds on.
 - Write commits with `cz commit` (Commitizen, configured in `cz.toml`), which prompts for each part. Any commit works too: the `post-commit` hook runs `cz changelog` and amends `CHANGELOG.md` into the same commit. The hook skips rebases and cherry-picks, and does nothing when `cz` is not installed.
 - Release with `cz bump`: it reads the version from `package.json`, tags `v<version>` and updates `CHANGELOG.md`.
 - No `Co-Authored-By` lines and no AI attribution in commits or PRs.

@@ -2,6 +2,7 @@
 
 ### Feat
 
+- **gateway**: lay out the Gateway with Bulma's fixed grid and load Bulma per page
 - added new background image
 feat: added data store
 - added toml and icons

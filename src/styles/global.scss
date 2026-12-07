@@ -1,6 +1,6 @@
 @use "controls";
 @use "tokens";
-@layer reset, base, components, utilities;
+@layer bulma, reset, base, components, utilities;
 
 @layer reset {
   *,

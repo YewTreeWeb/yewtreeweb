@@ -1,20 +1,15 @@
-// Straight split. The YewTreeWeb panel sits on top and is clipped from the inline end;
-// JS marks the Side under the pointer or keyboard focus as active; it slides the seam and takes over.
-// The pointer is read against the midline, so the far Side is always one short move away.
-.gateway {
-  --seam: inset(0 50% 0 0);
-  --seam-ytw: inset(0 12% 0 0);
-  --seam-mat: inset(0 88% 0 0);
-  --seam-closed: inset(0 100% 0 0);
+@use "../bulma";
+@include bulma.load("grid/grid");
 
+$grid: bulma-fixed-grid;
+$takeover: calc(0.7s * var(--motion)) var(--ease-out);
+
+.gateway {
   position: fixed;
   inset: 0;
+  margin: 0;
   overflow: clip;
   overscroll-behavior: none;
-
-  &.gateway--intro .side--ytw {
-    animation: seam-open calc(1.1s * var(--motion)) var(--ease-out);
-  }
 
   .gateway__motion {
     position: absolute;
@@ -22,21 +17,47 @@
     inset-inline-end: 1rem;
     z-index: 2;
     color: var(--coral-ink);
+    background: var(--coral);
+  }
+}
+
+.gateway__grid {
+  block-size: 100%;
+  gap: 0;
+  transition:
+    grid-template-columns $takeover,
+    grid-template-rows $takeover;
+
+  @include bulma.container-from($grid, bulma.$tablet) {
+    &:has(> .side--ytw[data-state="active"]) {
+      grid-template-columns: 88fr 12fr;
+    }
+
+    &:has(> .side--mat[data-state="active"]) {
+      grid-template-columns: 12fr 88fr;
+    }
   }
 
-  @media (orientation: portrait) {
-    --seam: inset(0 0 50% 0);
-    --seam-ytw: inset(0 0 12% 0);
-    --seam-mat: inset(0 0 88% 0);
-    --seam-closed: inset(0 0 100% 0);
+  @include bulma.container-until($grid, bulma.$tablet) {
+    grid-template-rows: 1fr 1fr;
+
+    &:has(> .side--ytw[data-state="active"]) {
+      grid-template-rows: 88fr 12fr;
+    }
+
+    &:has(> .side--mat[data-state="active"]) {
+      grid-template-rows: 12fr 88fr;
+    }
   }
 }
 
 .side {
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: grid;
   align-items: center;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: clip;
   text-decoration: none;
 
   &:focus-visible {
@@ -45,24 +66,19 @@
 }
 
 .side--ytw {
-  z-index: 1;
+  --seam-closed: inset(0 100% 0 0);
+
   justify-items: start;
   padding-inline-start: 6vw;
   color: white;
   background: var(--green-80);
-  clip-path: var(--seam);
-  transition: clip-path calc(0.7s * var(--motion)) var(--ease-out);
 
   &:focus-visible {
     outline-color: white;
   }
 
-  &[data-state="active"] {
-    clip-path: var(--seam-ytw);
-  }
-
-  &[data-state="inactive"] {
-    clip-path: var(--seam-mat);
+  .gateway--intro & {
+    animation: seam-open calc(1.1s * var(--motion)) var(--ease-out);
   }
 }
 
@@ -78,32 +94,39 @@
   }
 }
 
-@media (orientation: portrait) {
+@include bulma.container-until($grid, bulma.$tablet) {
   .side--ytw {
+    --seam-closed: inset(0 0 100% 0);
+
     align-items: start;
-    padding-block-start: 18vh;
+
+    .label {
+      margin-block-start: 18dvh;
+    }
   }
 
   .side--mat {
     align-items: end;
-    padding-block-end: 18vh;
+
+    .label {
+      margin-block-end: 18dvh;
+    }
   }
 }
 
 .tree {
   position: absolute;
   inset-block-end: 0;
-  inset-inline-start: 22%;
-  block-size: 72%;
+  inset-inline-start: 22vw;
+  block-size: 72dvh;
   opacity: 50%;
   transition: opacity calc(0.6s * var(--motion));
   pointer-events: none;
 
-  @media (orientation: portrait) {
-    // Trunk rises from the seam at mid-screen.
-    inset-block: 5% auto;
-    inset-inline: auto -20%;
-    block-size: 45%;
+  @include bulma.container-until($grid, bulma.$tablet) {
+    inset-block: 5dvh auto;
+    inset-inline: auto -20vw;
+    block-size: 45dvh;
   }
 
   path {
@@ -125,7 +148,7 @@
   position: relative;
   display: grid;
   gap: 1rem;
-  max-inline-size: 22ch;
+  inline-size: 22ch;
 }
 
 .name {
@@ -145,7 +168,6 @@
   font-weight: 400;
 }
 
-// Reveal, not grow: the active Side's tagline wipes in. Touch screens have no hover, so it stays shown.
 .reveal {
   display: grid;
   gap: 0.5rem;
@@ -181,7 +203,6 @@
 }
 
 @media (update: slow), (monochrome) {
-  // E-ink shows greys, so the two halves stay distinguishable without colour.
   .side--ytw {
     color: black;
     background: #e0e0e0;

@@ -1,7 +1,9 @@
+import postcssHtml from 'postcss-html';
+
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-standard-scss'],
-  overrides: [{ files: ['**/*.astro'], customSyntax: 'postcss-html' }],
+  overrides: [{ files: ['**/*.astro'], customSyntax: postcssHtml }],
   rules: {
     // Sass module system only: @use/@forward, never @import.
     'at-rule-disallowed-list': ['import'],

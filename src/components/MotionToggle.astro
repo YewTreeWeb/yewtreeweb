@@ -55,7 +55,9 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
 <style lang="scss">
   @use '../styles/controls';
 
-  .motion-toggle {
-    @include controls.text-button;
+  @layer components {
+    .motion-toggle {
+      @include controls.text-button;
+    }
   }
 </style>

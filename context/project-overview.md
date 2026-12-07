@@ -1,6 +1,6 @@
 # Project overview
 
-One website for two audiences, served from `yewtreeweb.co.uk`. Terms in this file (Gateway, Side, Work, Project, Package, E-reader mode) are defined in [`GLOSSARY.md`](../GLOSSARY.md). Use those words in code, copy and commit messages.
+One website for two audiences, served from `yewtreeweb.co.uk`. The site is for freelance work and a portfolio to show my projects and work. Terms in this file (Gateway, Side, Work, Project, Package, E-reader mode) are defined in [`GLOSSARY.md`](../GLOSSARY.md). Use those words in code, copy and commit messages.
 
 ## What the site is
 
@@ -16,15 +16,15 @@ Never invent clients, testimonials, prices, numbers or dates. Content that is no
 
 ## Stack
 
-| Area      | Choice                                                                                                                |
-| --------- | --------------------------------------------------------------------------------------------------------------------- |
-| Framework | Astro 7, static output                                                                                                |
-| Language  | TypeScript, latest stable release only (no beta or RC). `tsc` checks `.ts` files; `.astro` files are not type-checked |
-| Styles    | SCSS with the Sass module system, plus CSS custom properties for every runtime token                                  |
-| Animation | `motion` and Motion+ (`motion-plus`, an npm alias of `@motionplus/core`)                                              |
-| Fonts     | Bricolage Grotesque Variable (YewTreeWeb), Instrument Serif italic (Mathew Teague), system UI for body text           |
-| Hosting   | Netlify, building `dist/` with `pnpm build`                                                                           |
-| Runtime   | Node 24 and pnpm 12, pinned in `mise.toml`                                                                            |
+| Area      | Choice                                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Framework | Astro 7, static output                                                                                                    |
+| Language  | TypeScript, latest stable release only (no beta or RC). `tsc` checks `.ts` files; `.astro` files are not type-checked     |
+| Styles    | SCSS with the Sass module system, CSS custom properties for every runtime token, and Bulma 1 with a `bulma-` class prefix |
+| Animation | `motion` and Motion+ (`motion-plus`, an npm alias of `@motionplus/core`) and CSS animations                               |
+| Fonts     | Bricolage Grotesque Variable (YewTreeWeb), Instrument Serif italic (Mathew Teague), system UI for body text               |
+| Hosting   | Netlify, building `dist/` with `pnpm build`                                                                               |
+| Runtime   | Node 24 and pnpm 12, pinned in `mise.toml`                                                                                |
 
 ## Tooling
 
@@ -43,7 +43,7 @@ Never invent clients, testimonials, prices, numbers or dates. Content that is no
 
 ## Package manager
 
-Mathew runs nub locally. pnpm stays the declared package manager (`packageManager` in `package.json`, `pnpm-lock.yaml`), so write every command in docs and scripts as pnpm.
+Nub is run locally. pnpm stays the declared package manager (`packageManager` in `package.json`, `pnpm-lock.yaml`), so write every command in docs and scripts as pnpm.
 
 ## Motion+ registry
 
