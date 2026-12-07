@@ -16,7 +16,8 @@
     "fix": "biome check --write . && stylelint --fix \"src/**/*.{scss,astro}\" && oxlint --fix --no-error-on-unmatched-pattern && fallow fix --yes --no-create-config",
     "prepare": "husky",
     "typecheck": "astro sync && tsc --noEmit --runExternalCode",
-    "fallow:fix": "fallow fix"
+    "fallow:fix": "fallow fix",
+    "test": ""
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

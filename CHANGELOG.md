@@ -13,6 +13,7 @@ feat: added data store
 
 ### Fix
 
+- error on pre-push
 - claude settings
 
 ### Refactor
