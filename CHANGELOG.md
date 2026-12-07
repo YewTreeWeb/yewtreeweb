@@ -11,6 +11,10 @@ feat: added data store
 - added new logos
 - added logo
 
+### Fix
+
+- claude settings
+
 ### Refactor
 
 - updated styling
