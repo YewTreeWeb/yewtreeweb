@@ -32,6 +32,7 @@ Then check the diff against Mathew's taste list:
 
 - Every TypeScript rule in [`conventions.md`](conventions.md#typescript) holds, by its rule ID.
 - No JSDoc that restates the function name, and no comments outside the allowed exceptions.
+- Each UI unit test has its Cypress pair, and every test attacks the feature (see [Tests](conventions.md#tests)).
 - No magic strings: domain values come from their literal union or `as const` object.
 - Every animation respects `--motion` and `motionAllowed()`.
 - No component that is used once and owns no behaviour or style.
@@ -44,7 +45,7 @@ Then check the diff against Mathew's taste list:
 - When reviewers conflict, priority is: correctness, then accessibility, then structure, then simplicity.
 - Treat correctness findings as bugs: diagnose them with `mattpocock-skills:diagnosing-bugs` before fixing.
 - A finding marked Fix moves to deferred only when Mathew agrees.
-- After fixing, run `pnpm check` and `pnpm build`, and re-run each review whose findings were fixed to confirm they are gone.
+- After fixing, run `pnpm check`, `pnpm test`, `pnpm test:e2e` and `pnpm build`, and re-run each review whose findings were fixed to confirm they are gone.
 - For UI changes, check the page in a browser in light, dark, reduced motion and at phone width.
 
 ## 3. Write the report
@@ -74,6 +75,7 @@ Write one report per feature to `context/reviews/NN-<feature-slug>.md` (for exam
 
 - `pnpm check`: pass/fail
 - `pnpm build`: pass/fail
+- `pnpm test` and `pnpm test:e2e`: pass/fail, and the tests added
 - Browser check (UI changes): themes, reduced motion, phone width
 - Re-run reviews: <which ones, and whether they came back clean>
 ```

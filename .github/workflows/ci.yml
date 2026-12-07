@@ -28,4 +28,6 @@ jobs:
       - run: pnpm exec oxlint
       - run: pnpm exec stylelint "src/**/*.{scss,astro}" --allow-empty-input
       - run: pnpm exec fallow
+      - run: pnpm test
       - run: pnpm build
+      - run: pnpm test:e2e

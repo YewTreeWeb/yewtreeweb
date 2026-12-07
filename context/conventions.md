@@ -115,13 +115,34 @@ Every rule is mandatory. "Enforced by" names the check that fails; rules marked 
 
 ## Tests
 
-No test runner is installed yet. Add one only when a feature has logic that needs it, and then every test must earn its place.
+Two layers, both written to break the site:
 
-- Each test fails when one specific behaviour breaks. If deleting a test would hide no bug, delete the test.
-- No snapshot tests. Do not test Astro, Motion or browser internals, and do not assert constants.
-- Assert outcomes the visitor sees (text, focus, `aria-*` state) or values returned by pure functions.
-- `describe` and `it` names state the behaviour under test, not the function name.
-- Replace dependencies through real interfaces, never module mocking. Enforced by: Oxlint `anti-slop/no-module-mocking`.
+- Vitest unit tests sit beside their module as `src/**/*.test.ts`. Run with `pnpm test`, which the `pre-push` hook and CI also run.
+- Cypress end-to-end tests live in `cypress/e2e/*.cy.ts` and run against the dev server. Run with `pnpm test:e2e`, which starts `astro dev --background`, runs Cypress headless and stops the server. CI runs it after the build.
+
+### Pairing
+
+- A unit test of code the visitor can see or use (theme, motion, navigation, the Gateway, forms) has a complementary Cypress test that proves the same behaviour in the browser. Write the pair in the same change. Example: `src/scripts/preference.test.ts` throws from storage; `cypress/e2e/side.cy.ts` blocks storage and still toggles theme and motion.
+- A unit test of code with no UI stands alone. A Cypress test for it is redundant.
+
+### Attack approach
+
+Every test tries to break the site. Write the case a hostile or unlucky visitor would hit before the happy path, then keep only the happy path that proves the feature exists.
+
+- Unit tests attack the boundary of the module: throwing or missing browser APIs (`localStorage`, `matchMedia`), tampered or unknown stored values, empty, huge, wrong-type and malicious input, repeated calls. Each attack ends in a defined outcome, never an uncaught error.
+- Cypress tests attack the page the way people use it: keyboard only, touch and pen pointers, reduced motion, blocked storage, tampered `localStorage`, reload mid-state, phone width with no sideways scroll, portrait and landscape, double clicks, and markup injected through stored values.
+- Every interactive element is tested by mouse and by keyboard.
+
+### Every test is relevant
+
+- Each test fails when one specific behaviour breaks. If deleting a test would hide no bug, delete it. Before committing a test, break the code it covers and watch the test fail.
+- Assert outcomes the visitor gets: URL, focus, `aria-*` state, `data-*` state on `<html>`, computed custom properties, accessible names. Assert values returned by pure functions.
+- `describe` and `it` names state the behaviour under test, not the function or component name.
+- Repeat a test across cases with `it.each` or a table `forEach`, never nested loops inside a test.
+- Ban list: snapshot tests, tests that only check something renders, tests of Astro, Motion or browser internals, assertions on constants or copy, `cy.wait(<number>)`, and `{ force: true }` to dodge a covered element (a covered element is a finding).
+- Select elements by `href`, role, `aria-*` or `data-*` hooks, never by styling class.
+- Replace browser APIs with `vi.stubGlobal` in Vitest and `cy.stub` in Cypress, never module mocking. Enforced by: Oxlint `anti-slop/no-module-mocking`.
+- Each Cypress test passes on its own with `it.only` and sets up its own state in `beforeEach` or `cy.visit(…, { onBeforeLoad })`.
 
 ## SCSS
 

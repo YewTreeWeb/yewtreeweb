@@ -16,15 +16,15 @@ Never invent clients, testimonials, prices, numbers or dates. Content that is no
 
 ## Stack
 
-| Area      | Choice                                                                                                                                      |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework | Astro 7, static output                                                                                                                      |
-| Language  | TypeScript 7 (`tsc` from the `typescript` package), checked through `@astrojs/ts-content-mapper` because `astro check` refuses TypeScript 7 |
-| Styles    | SCSS with the Sass module system, plus CSS custom properties for every runtime token                                                        |
-| Animation | `motion` and Motion+ (`motion-plus`, an npm alias of `@motionplus/core`)                                                                    |
-| Fonts     | Bricolage Grotesque Variable (YewTreeWeb), Instrument Serif italic (Mathew Teague), system UI for body text                                 |
-| Hosting   | Netlify, building `dist/` with `pnpm build`                                                                                                 |
-| Runtime   | Node 24 and pnpm 12, pinned in `mise.toml`                                                                                                  |
+| Area      | Choice                                                                                                                |
+| --------- | --------------------------------------------------------------------------------------------------------------------- |
+| Framework | Astro 7, static output                                                                                                |
+| Language  | TypeScript, latest stable release only (no beta or RC). `tsc` checks `.ts` files; `.astro` files are not type-checked |
+| Styles    | SCSS with the Sass module system, plus CSS custom properties for every runtime token                                  |
+| Animation | `motion` and Motion+ (`motion-plus`, an npm alias of `@motionplus/core`)                                              |
+| Fonts     | Bricolage Grotesque Variable (YewTreeWeb), Instrument Serif italic (Mathew Teague), system UI for body text           |
+| Hosting   | Netlify, building `dist/` with `pnpm build`                                                                           |
+| Runtime   | Node 24 and pnpm 12, pinned in `mise.toml`                                                                            |
 
 ## Tooling
 
@@ -35,9 +35,11 @@ Never invent clients, testimonials, prices, numbers or dates. Content that is no
 | Stylelint             | SCSS and Astro `<style>` blocks: module system only, BEM class names, logical properties, modern colour notation.                 |
 | Fallow                | Dead code, duplication, complexity, CSS token drift and suppressions. Every warn rule is promoted to error.                       |
 | Commitlint            | Conventional Commits, checked by the `commit-msg` hook and in CI.                                                                 |
-| Husky and lint-staged | `pre-commit` fixes staged files with Biome, Fallow, Oxlint and Stylelint.                                                         |
+| Husky and lint-staged | `pre-commit` fixes staged files with Biome, Fallow, Oxlint and Stylelint. `pre-push` runs the unit tests.                         |
+| Vitest                | Unit tests in `src/**/*.test.ts`.                                                                                                 |
+| Cypress               | End-to-end tests in `cypress/e2e/`, run against the dev server.                                                                   |
 
-`package.json` scripts are the source of truth for commands. The ones to know: `pnpm check` (everything CI runs except the build), `pnpm fix`, `pnpm typecheck`, `pnpm build`. Start the dev server with `astro dev --background`.
+`package.json` scripts are the source of truth for commands. The ones to know: `pnpm check` (lint, typecheck and Fallow), `pnpm fix`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build`. Start the dev server with `astro dev --background`.
 
 ## Package manager
 
@@ -49,7 +51,7 @@ Mathew runs nub locally. pnpm stays the declared package manager (`packageManage
 
 ## CI
 
-`.github/workflows/ci.yml` runs on pull requests and on pushes to `master` and `new-site`: commitlint over the PR's commits, `biome ci`, Oxlint, Stylelint, Fallow, then `pnpm build` (which typechecks first).
+`.github/workflows/ci.yml` runs on pull requests and on pushes to `master` and `new-site`: commitlint over the PR's commits, `biome ci`, Oxlint, Stylelint, Fallow, unit tests, `pnpm build` (which typechecks first), then the Cypress suite.
 
 ## Branches
 

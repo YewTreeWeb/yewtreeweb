@@ -6,7 +6,12 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!tools/oxlint/anti-slop", "!pnpm-lock.yaml"]
+    "includes": [
+      "**",
+      "!tools/oxlint/anti-slop",
+      "!pnpm-lock.yaml",
+      "!CHANGELOG.md"
+    ]
   },
   "formatter": {
     "enabled": true,

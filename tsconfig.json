@@ -1,8 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "tools/oxlint/anti-slop"],
-  "contentMappers": [
-    { "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }
-  ]
+  "exclude": ["dist", "tools/oxlint/anti-slop", "cypress"]
 }
