@@ -1,0 +1,13 @@
+[ -n "$CZ_CHANGELOG_AMEND" ] && exit 0
+command -v cz >/dev/null || exit 0
+
+git_dir=$(git rev-parse --git-dir)
+for marker in rebase-merge rebase-apply CHERRY_PICK_HEAD; do
+  [ -e "$git_dir/$marker" ] && exit 0
+done
+
+cz changelog || exit 0
+[ -z "$(git status --porcelain -- CHANGELOG.md)" ] && exit 0
+
+git add CHANGELOG.md
+CZ_CHANGELOG_AMEND=1 git commit --amend --no-edit --no-verify --quiet

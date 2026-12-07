@@ -1,0 +1,121 @@
+// Each Side owns its palette; light-dark() follows the theme toggle via color-scheme.
+.site--ytw {
+  --surface: light-dark(#f4f6ee, var(--green-90));
+  --text: light-dark(var(--green-90), #eef2e4);
+  --accent: light-dark(var(--green-60), #9cb86d);
+  --focus: light-dark(var(--green-80), #eef2e4);
+  --display: var(--font-ytw);
+}
+
+.site--mat {
+  --surface: light-dark(#fbf4ee, var(--coral-ink));
+  --text: light-dark(var(--coral-ink), #fbf4ee);
+  --accent: light-dark(#9c3220, var(--coral));
+  --focus: light-dark(var(--coral-ink), #fbf4ee);
+  --display: var(--font-mat);
+}
+
+.site {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100dvh;
+  color: var(--text);
+  background: var(--surface);
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  :focus-visible {
+    outline-color: var(--focus);
+  }
+}
+
+.skip {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  translate: 0 -200%;
+
+  &:focus-visible {
+    translate: 0;
+  }
+}
+
+.site__header,
+.site__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+}
+
+.site__brand {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.site--mat .site__brand {
+  font-style: italic;
+}
+
+.site--ytw .site__brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site__nav {
+  margin-inline-end: auto;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+
+    &[aria-current="page"] {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+.site__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site__main {
+  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem);
+}
+
+.site__footer {
+  justify-content: space-between;
+  font-size: 0.875rem;
+  border-block-start: 1px solid
+    color-mix(in oklch, currentcolor 25%, transparent);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}

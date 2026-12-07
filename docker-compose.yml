@@ -1,6 +1,0 @@
-services:
-  YewTreeWeb:
-    build: .
-    container_name: YewTreeWeb
-    ports:
-      - 8080:8080

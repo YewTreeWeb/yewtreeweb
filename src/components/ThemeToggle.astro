@@ -1,0 +1,30 @@
+<button class="theme-toggle" type="button" data-theme-toggle>
+  Theme: <span data-theme-label>system</span>
+</button>
+
+<script>
+import { remember } from '../scripts/preference';
+
+const next = { system: 'light', light: 'dark', dark: 'system' } as const;
+
+const root = document.documentElement;
+
+for (const button of document.querySelectorAll<HTMLButtonElement>(
+  '[data-theme-toggle]',
+)) {
+  const label = button.querySelector('[data-theme-label]');
+  const render = () => label?.replaceChildren(root.dataset.theme ?? 'system');
+
+  render();
+  button.addEventListener('click', () => {
+    const current = root.dataset.theme;
+
+    const theme =
+      current === 'light' || current === 'dark' ? next[current] : next.system;
+
+    root.dataset.theme = theme;
+    remember('theme', theme);
+    render();
+  });
+}
+</script>

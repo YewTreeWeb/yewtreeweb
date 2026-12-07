@@ -1,0 +1,24 @@
+// Shared look for the header's small text buttons (theme, animation).
+@mixin text-button {
+  min-block-size: 44px;
+  padding-inline: 0.875rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentcolor;
+  border-radius: 0.25rem;
+
+  &:hover {
+    background: color-mix(in oklch, currentcolor 12%, transparent);
+  }
+
+  &:active {
+    translate: 0 1px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 60%;
+  }
+}

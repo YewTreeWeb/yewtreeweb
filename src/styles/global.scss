@@ -1,0 +1,103 @@
+@use "controls";
+@use "tokens";
+@layer reset, base, components, utilities;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-inline-size: 100%;
+  }
+}
+
+@layer base {
+  :root {
+    @include tokens.tokens;
+
+    interpolate-size: allow-keywords;
+    text-size-adjust: none;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  // Every transition and keyframe duration is multiplied by --motion, so one switch stops them all.
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion: 0;
+    }
+  }
+
+  :root[data-motion="off"] {
+    --motion: 0;
+  }
+
+  // E-reader styles: detected from the device, no toggle.
+  // E-ink panels report a slow update rate and/or monochrome output.
+  @media (update: slow), (monochrome) {
+    :root {
+      color-scheme: light;
+
+      --surface: white;
+      --text: black;
+      --coral: white;
+      --coral-ink: black;
+      --green-80: white;
+      --motion: 0;
+    }
+  }
+}
+
+@layer components {
+  .theme-toggle {
+    @include controls.text-button;
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}

@@ -1,0 +1,205 @@
+// Straight split. The YewTreeWeb panel sits on top and is clipped from the inline end;
+// JS marks the Side under the pointer or keyboard focus as active; it slides the seam and takes over.
+// The pointer is read against the midline, so the far Side is always one short move away.
+.gateway {
+  --seam: inset(0 50% 0 0);
+  --seam-ytw: inset(0 12% 0 0);
+  --seam-mat: inset(0 88% 0 0);
+  --seam-closed: inset(0 100% 0 0);
+
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  overscroll-behavior: none;
+
+  &.gateway--intro .side--ytw {
+    animation: seam-open calc(1.1s * var(--motion)) var(--ease-out);
+  }
+
+  .gateway__motion {
+    position: absolute;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    z-index: 2;
+    color: var(--coral-ink);
+  }
+
+  @media (orientation: portrait) {
+    --seam: inset(0 0 50% 0);
+    --seam-ytw: inset(0 0 12% 0);
+    --seam-mat: inset(0 0 88% 0);
+    --seam-closed: inset(0 0 100% 0);
+  }
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline-offset: -8px;
+  }
+}
+
+.side--ytw {
+  z-index: 1;
+  justify-items: start;
+  padding-inline-start: 6vw;
+  color: white;
+  background: var(--green-80);
+  clip-path: var(--seam);
+  transition: clip-path calc(0.7s * var(--motion)) var(--ease-out);
+
+  &:focus-visible {
+    outline-color: white;
+  }
+
+  &[data-state="active"] {
+    clip-path: var(--seam-ytw);
+  }
+
+  &[data-state="inactive"] {
+    clip-path: var(--seam-mat);
+  }
+}
+
+.side--mat {
+  justify-items: end;
+  padding-inline-end: 6vw;
+  color: var(--coral-ink);
+  text-align: end;
+  background: var(--coral);
+
+  &:focus-visible {
+    outline-color: var(--coral-ink);
+  }
+}
+
+@media (orientation: portrait) {
+  .side--ytw {
+    align-items: start;
+    padding-block-start: 18vh;
+  }
+
+  .side--mat {
+    align-items: end;
+    padding-block-end: 18vh;
+  }
+}
+
+.tree {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 22%;
+  block-size: 72%;
+  opacity: 50%;
+  transition: opacity calc(0.6s * var(--motion));
+  pointer-events: none;
+
+  @media (orientation: portrait) {
+    // Trunk rises from the seam at mid-screen.
+    inset-block: 5% auto;
+    inset-inline: auto -20%;
+    block-size: 45%;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--green-50);
+    stroke-width: 2;
+  }
+
+  circle {
+    fill: var(--green-80);
+    stroke: var(--green-50);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+.label {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 22ch;
+}
+
+.name {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 0.95;
+}
+
+.side--ytw .name {
+  font-family: var(--font-ytw);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.side--mat .name {
+  font-family: var(--font-mat);
+  font-style: italic;
+  font-weight: 400;
+}
+
+// Reveal, not grow: the active Side's tagline wipes in. Touch screens have no hover, so it stays shown.
+.reveal {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  clip-path: inset(0 0 100% 0);
+  opacity: 0%;
+  transition:
+    clip-path calc(0.5s * var(--motion)) var(--ease-out),
+    opacity calc(0.3s * var(--motion));
+}
+
+.side[data-state="active"] .reveal {
+  clip-path: inset(0);
+  opacity: 100%;
+}
+
+.side--ytw[data-state="active"] .tree {
+  opacity: 100%;
+}
+
+@media (hover: none) {
+  .reveal {
+    clip-path: none;
+    opacity: 100%;
+  }
+}
+
+.cue {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (update: slow), (monochrome) {
+  // E-ink shows greys, so the two halves stay distinguishable without colour.
+  .side--ytw {
+    color: black;
+    background: #e0e0e0;
+  }
+
+  .tree path,
+  .tree circle {
+    stroke: black;
+  }
+
+  .reveal {
+    clip-path: none;
+    opacity: 100%;
+  }
+}
+
+@keyframes seam-open {
+  from {
+    clip-path: var(--seam-closed);
+  }
+}

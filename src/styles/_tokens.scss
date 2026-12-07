@@ -1,0 +1,37 @@
+// Brand palettes. Custom properties so themes and e-reader mode can swap them at runtime.
+$greens: (
+  50: #6e8649,
+  60: #477023,
+  70: #2d531a,
+  80: #0d330e,
+  90: #071e07,
+);
+
+@mixin tokens {
+  color-scheme: light dark;
+
+  --font-ytw: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-mat: "Instrument Serif", georgia, serif;
+  --font-body: system-ui, sans-serif;
+  --surface: light-dark(oklch(98% 0.005 120deg), oklch(17% 0.02 145deg));
+  --text: light-dark(oklch(22% 0.02 145deg), oklch(95% 0.01 120deg));
+  --focus: light-dark(#0d330e, #f4f1e8);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion: 1;
+
+  @each $step, $value in $greens {
+    --green-#{$step}: #{$value};
+  }
+
+  // Coral needs dark text: white on #e8735a is 2.99:1, #1a0f0c on it is 6.29:1.
+  --coral: #e8735a;
+  --coral-ink: #1a0f0c;
+
+  &[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  &[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}

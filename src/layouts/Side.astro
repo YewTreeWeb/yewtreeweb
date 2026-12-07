@@ -1,0 +1,69 @@
+---
+import '../styles/pages/side.scss';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/instrument-serif/400-italic.css';
+import MotionToggle from '../components/MotionToggle.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import Base from './Base.astro';
+
+type SideId = 'ytw' | 'mat';
+
+interface Props {
+  side: SideId;
+  title: string;
+  description?: string;
+}
+
+const { side, title, description } = Astro.props;
+
+const sides = {
+  ytw: { name: 'YewTreeWeb', home: '/yewtreeweb/' },
+  mat: { name: 'Mathew Teague', home: '/mathew/' },
+};
+
+const current = sides[side];
+const other = side === 'ytw' ? sides.mat : sides.ytw;
+const year = new Date().getFullYear();
+---
+
+<Base title={`${title} · ${current.name}`} description={description}>
+  <div class:list={['site', `site--${side}`]}>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site__header">
+      <a class="site__brand" href={current.home}>{current.name}</a>
+      <nav class="site__nav" aria-label="Site">
+        <ul>
+          <li>
+            <a
+              href={current.home}
+              aria-current={Astro.url.pathname === current.home
+                ? 'page'
+                : undefined}
+              >Home</a
+            >
+          </li>
+          <li>
+            <a class="site__switch" href={other.home}>Switch to {other.name}</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="site__controls">
+        <ThemeToggle />
+        <MotionToggle />
+      </div>
+    </header>
+
+    <main id="main" class="site__main">
+      <slot />
+    </main>
+
+    <footer class="site__footer">
+      <p>© {year} Mathew Teague</p>
+      <ul>
+        <li><a href={other.home}>Switch to {other.name}</a></li>
+        <li><a href="/">Back to the start</a></li>
+      </ul>
+    </footer>
+  </div>
+</Base>

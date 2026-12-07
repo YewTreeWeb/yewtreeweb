@@ -1,0 +1,61 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<button
+  class:list={['motion-toggle', className]}
+  type="button"
+  aria-pressed="true"
+  data-motion-toggle
+>
+  Animation <span data-motion-state>on</span>
+</button>
+
+<script>
+import { remember } from '../scripts/preference';
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+
+for (const button of document.querySelectorAll<HTMLButtonElement>(
+  '[data-motion-toggle]',
+)) {
+  const state = button.querySelector('[data-motion-state]');
+
+  const render = () => {
+    const on = root.dataset.motion !== 'off';
+
+    button.setAttribute('aria-pressed', String(on));
+
+    if (state) state.textContent = on ? 'on' : 'off';
+  };
+
+  // The system setting wins: nothing to toggle when the OS already asks for reduced motion.
+  if (reduced) {
+    button.disabled = true;
+    button.title = 'Your device asks for reduced motion';
+    root.dataset.motion = 'off';
+  }
+
+  render();
+  button.addEventListener('click', () => {
+    root.dataset.motion = root.dataset.motion === 'off' ? 'on' : 'off';
+
+    remember('motion', root.dataset.motion);
+
+    render();
+  });
+}
+</script>
+
+<style lang="scss">
+  @use '../styles/controls';
+
+  .motion-toggle {
+    @include controls.text-button;
+  }
+</style>

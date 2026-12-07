@@ -1,0 +1,35 @@
+---
+import '../styles/global.scss';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Mathew Teague, web developer, and YewTreeWeb, his freelance web studio.',
+} = Astro.props;
+---
+
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={description}>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <title>{title}</title>
+    <script is:inline>
+    try {
+      const root = document.documentElement;
+      const theme = localStorage.getItem('theme');
+
+      if (theme) root.dataset.theme = theme;
+      root.dataset.motion = localStorage.getItem('motion') ?? 'on';
+    } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
