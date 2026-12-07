@@ -1,13 +1,25 @@
-[ -n "$CZ_CHANGELOG_AMEND" ] && exit 0
-command -v cz >/dev/null || exit 0
+# Rebuild CHANGELOG.md from the full history and fold it into the commit that was just made.
+# The amend fires this hook again, so CZ_CHANGELOG_AMEND stops the loop.
+[ -n "${CZ_CHANGELOG_AMEND-}" ] && exit 0
 
-git_dir=$(git rev-parse --git-dir)
-for marker in rebase-merge rebase-apply CHERRY_PICK_HEAD; do
-  [ -e "$git_dir/$marker" ] && exit 0
+# Husky replaces the global core.hooksPath, so run the global post-commit hook (tokensave sync) on every exit, after any amend.
+global_hook="$(git config --global core.hooksPath)/post-commit"
+[ -x "$global_hook" ] && trap '"$global_hook"' EXIT
+
+# Leave rebases, merges and cherry-picks alone; the next normal commit catches the changelog up.
+for state in rebase-merge rebase-apply MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD; do
+  [ -e "$(git rev-parse --git-path "$state")" ] && exit 0
 done
 
-cz changelog || exit 0
-[ -z "$(git status --porcelain -- CHANGELOG.md)" ] && exit 0
+if ! command -v cz >/dev/null 2>&1; then
+  echo "post-commit: cz not found, CHANGELOG.md not updated. Run: npm run setup:changelog" >&2
+  exit 0
+fi
 
+# ponytail: rebuilds the whole history each commit (3 git calls per commit); fine until the log reaches thousands of commits.
+CZ_CHANGELOG_PENDING_SHA=$(git rev-parse HEAD) cz changelog || exit 0
+
+[ -z "$(git status --porcelain -- CHANGELOG.md)" ] && exit 0
 git add CHANGELOG.md
-CZ_CHANGELOG_AMEND=1 git commit --amend --no-edit --no-verify --quiet
+# --only keeps anything else that is still staged out of the amended commit.
+CZ_CHANGELOG_AMEND=1 git commit --amend --no-edit --no-verify --quiet --only CHANGELOG.md
